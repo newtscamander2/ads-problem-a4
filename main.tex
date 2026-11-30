@@ -48,10 +48,15 @@
 
 \section*{Our solution}
 \subsection*{a)}
+For the number of edges it can be observed that for the horizontal edges we have bidirectional edges. This gives the number of horizontal nodes as $k(k-1)2$ since we have $(k-1)2$ edges on one grid row, with $k$ rows.
+
+For the vertical rows we have directional edges giving us $(k-1)$ edges with $k$ columns giving us $(k-1)k$ edges here.
+
+Adding this up we get
+$$k(k-1)2 + (k-1)k = 2k^2-2k + k^2-k = 3k^2-3k$$
+The number of nodes is simpler. This can simply be seen as calculating the area of a square $k^2$.
 \begin{align}
 	|n| = k^2 &  & |m|  = 3 \cdot k \cdot (k-1)
 \end{align}
-
-
 
 \end{document}
