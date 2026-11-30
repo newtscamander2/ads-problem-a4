@@ -16,6 +16,7 @@
 \usepackage{subfiles}
 \usepackage{xcolor}
 \usepackage{latex-pro-code2}
+\usepackage{mathtools}
 
 \geometry{left=3cm, right=6cm, top=3cm, bottom=3cm, marginparwidth=4cm} 
 
@@ -56,6 +57,11 @@ $$k(k-1)2 + (k-1)k = 2k^2-2k + k^2-k = 3k^2-3k$$
 The number of nodes is simpler. This can simply be seen as calculating the area of a square $k^2$.
 \begin{align}
 	|n| = k^2 &  & |m|  = 3 \cdot k \cdot (k-1)
+\end{align}
+
+\subsection*{b}
+\begin{align}
+	O((\underbracket{(\underbracket{k^2}_{n} + \underbracket{3 \cdot k \cdot (k-1)}_{m}) \cdot log(\underbracket{k^2}_{n}))}_{Dijkstra's algorithm} \cdot (k^2 - 1))
 \end{align}
 
 \end{document}
