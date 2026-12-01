@@ -60,14 +60,16 @@ The number of nodes is simpler. This can simply be seen as calculating the area 
 \end{align}
 
 \subsection*{b)}
-
+To find the shortest distance from s to all nodes in the graph we can use Dijkstra's algorithm. Dijkstra's algorithm has a running time of $O(n+m) \cdot \log{n}$ according to CLRS chapter 22.3 where n is the amount of nodes and m is the amount of edges. Since we will be running Dijkstra's algorithm to all nodes except s, we will multiplty the time complexity of Dijkstra's algorithm with $k^2-1$ since $n=k^2$. We can simplify the found time complexity to be $O(k^4)$.
 
 \begin{align}
-	 & O((\underbracket{(\underbracket{k^2}_{n} + \underbracket{3 \cdot k \cdot (k-1)}_{m}) \cdot log(\underbracket{k^2}_{n}))}_{\text{Dijkstra's algorithm}} \cdot \underbracket{(k^2 - 1)}_{\text{Verticies without s}}) \\
-	 & = O(2k(4k-6k)(k^2-1))                                                                                                                                                                                               \\
-	 & = O(8k^4-8k^2-6k^3+6k)                                                                                                                                                                                              \\
+	 & O((\underbracket{(\underbracket{k^2}_{n} + \underbracket{3 \cdot k \cdot (k-1)}_{m}) \cdot log(\underbracket{k^2}_{n}))}_{\text{Dijkstra's algorithm}} \cdot \underbracket{(k^2 - 1)}_{\text{\# of nodes not including s}}) \\
+	 & = O(2k(4k-6k)(k^2-1))                                                                                                                                                                                                       \\
+	 & = O(8k^4-8k^2-6k^3+6k)                                                                                                                                                                                                      \\
 	 & = O(k^4)
 \end{align}
+
+We can conclude that the running time of Dijkstra's algorithm to find the shortest distance from s to all nodes in the graph is $O(k^4)$.
 
 \subsection*{c)}
 
