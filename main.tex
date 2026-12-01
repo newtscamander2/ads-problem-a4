@@ -60,6 +60,8 @@ The number of nodes is simpler. This can simply be seen as calculating the area 
 \end{align}
 
 \subsection*{b)}
+
+
 \begin{align}
 	 & O((\underbracket{(\underbracket{k^2}_{n} + \underbracket{3 \cdot k \cdot (k-1)}_{m}) \cdot log(\underbracket{k^2}_{n}))}_{\text{Dijkstra's algorithm}} \cdot \underbracket{(k^2 - 1)}_{\text{Verticies without s}}) \\
 	 & = O(2k(4k-6k)(k^2-1))                                                                                                                                                                                               \\
@@ -68,5 +70,37 @@ The number of nodes is simpler. This can simply be seen as calculating the area 
 \end{align}
 
 \subsection*{c)}
+
+\begin{pseudo}
+function Generate-Distances(G)
+	current-Node = s //The current node.
+
+	while n do
+		if n.right.color == white then
+			//Visit the right node
+			next-Node = n.right.node
+			next-Node.distance = min(next-Node.distance, n.distance + n.right.weight)
+			n.right.color = black
+			n = next-Node
+		else if n.up.color == white then
+			up-Node = n.up.node
+			up-Node.distance = min(up-Node.distance, n.distance + n.up.weight)
+			n.up.color = black
+		else if n.left.color == white then
+			//Visit the left node
+			next-Node = n.left.node
+			next-Node.distance = min(next-Node.distance, n.distance + n.left.weight)
+			n.left.color = black
+			n = next-Node
+		else if n.left == null and n.up != null then
+			//Go up. The distance has already been assigned
+			next-Node = n.up.node
+			n = next-Node
+		else
+			n = null
+		end
+	end
+end
+\end{pseudo}
 
 \end{document}
