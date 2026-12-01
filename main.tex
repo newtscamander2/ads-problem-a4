@@ -76,25 +76,26 @@ function Generate-Distances(G)
 	current-Node = s //The current node.
 
 	while n do
-		if n.right.color == white then
+		if n.right != null and n.right.color == white then
 			//Visit the right node
 			next-Node = n.right.node
 			next-Node.distance = min(next-Node.distance, n.distance + n.right.weight)
 			n.right.color = black
 			n = next-Node
-		else if n.up.color == white then
+		else if n.up != null and n.left != null and n.up.color == white then
 			up-Node = n.up.node
 			up-Node.distance = min(up-Node.distance, n.distance + n.up.weight)
 			n.up.color = black
-		else if n.left.color == white then
+		else if n.left != null and n.left.color == white then
 			//Visit the left node
 			next-Node = n.left.node
 			next-Node.distance = min(next-Node.distance, n.distance + n.left.weight)
 			n.left.color = black
 			n = next-Node
-		else if n.left == null and n.up != null then
+		else if n.up != null then
 			//Go up. The distance has already been assigned
 			next-Node = n.up.node
+			next-Node.distance = min(next-Node.distance, n.distance + n.up.weight)
 			n = next-Node
 		else
 			n = null
@@ -102,5 +103,18 @@ function Generate-Distances(G)
 	end
 end
 \end{pseudo}
+The function \method{Generate-Distances} goes from the bottom-left node \variable{s} in the Grid-Graph.
+
+Since it is not possible to go down a level in the Grid-Graph, then we can check each level and their distances. For the distance check we go from the left most node of our level to the right most node.
+
+Once we've gotten to the right most node in our graph, then we have to first update the distance to the node over our current node and then the node to the left of our node. If no node exsists to the left of our node, then we update the distance to the node above and move up that node.
+
+We then repeat our checks for the new level.
+
+The algorithms running-time is $O(M)$ since we go over our edges exactly once.
+
+Since all possible paths to each node is tested, and only the minimum distance is saved, we are garuanteed for the algorithm to only find the shortest distance. The paths are however not saved in this algorithm.
+
+All possible paths are tested for since we go over all edges in a systematic manner.
 
 \end{document}
