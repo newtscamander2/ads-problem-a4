@@ -29,7 +29,7 @@
 \newcommand{\grey}{\cellcolor{black!25}}
 
 \title{Algorithms and Data Structures \\
-  Handin 9: Shit Graphs}
+  Handin 9: Grid Graphs}
 
 \author{
     202605673 Lukas Alstrup \\
@@ -37,15 +37,13 @@
     202606296 Frederik Dommer Løvbjerg Plum
 }
 
-\date{23. October, 2026}  % Use \date to set a specific date
+\date{01. December, 2026}  % Use \date to set a specific date
 
 \begin{document}
 
 \maketitle
-\begin{problem}[9 Shit Graphs]
+\begin{problem}[9 Grid Graphs]
 \end{problem}
-
-\section*{Comment}
 
 \section*{Our solution}
 \subsection*{a)}
@@ -72,39 +70,6 @@ To find the shortest distance from s to all nodes in the graph we can use Dijkst
 We can conclude that the running time of Dijkstra's algorithm to find the shortest distance from s to all nodes in the graph is $O(k^4)$.
 
 \subsection*{c)}
-
-\begin{pseudo}
-function Generate-Distances(G)
-	current-Node = s //The current node.
-
-	while n do
-		if n.right != null and n.right.color == white then
-			//Visit the right node
-			next-Node = n.right.node
-			next-Node.distance = min(next-Node.distance, n.distance + n.right.weight)
-			n.right.color = black
-			n = next-Node
-		else if n.up != null and n.left != null and n.up.color == white then
-			up-Node = n.up.node
-			up-Node.distance = min(up-Node.distance, n.distance + n.up.weight)
-			n.up.color = black
-		else if n.left != null and n.left.color == white then
-			//Visit the left node
-			next-Node = n.left.node
-			next-Node.distance = min(next-Node.distance, n.distance + n.left.weight)
-			n.left.color = black
-			n = next-Node
-		else if n.up != null then
-			//Go up. The distance has already been assigned
-			next-Node = n.up.node
-			next-Node.distance = min(next-Node.distance, n.distance + n.up.weight)
-			n = next-Node
-		else
-			n = null
-		end
-	end
-end
-\end{pseudo}
 The function \method{Generate-Distances} goes from the bottom-left node \variable{s} in the Grid-Graph.
 
 Since it is not possible to go down a level in the Grid-Graph, then we can check each level and their distances. For the distance check we go from the left most node of our level to the right most node.
@@ -119,4 +84,36 @@ Since all possible paths to each node is tested, and only the minimum distance i
 
 All possible paths are tested for since we go over all edges in a systematic manner.
 
+\begin{pseudo}
+	function Generate-Distances(G)
+	current-Node = s //The current node.
+
+	while n do
+	if n.right != null and n.right.color == white then
+	//Visit the right node
+	next-Node = n.right.node
+	next-Node.distance = min(next-Node.distance, n.distance + n.right.weight)
+	n.right.color = black
+	n = next-Node
+	else if n.up != null and n.left != null and n.up.color == white then
+	up-Node = n.up.node
+	up-Node.distance = min(up-Node.distance, n.distance + n.up.weight)
+	n.up.color = black
+	else if n.left != null and n.left.color == white then
+	//Visit the left node
+	next-Node = n.left.node
+	next-Node.distance = min(next-Node.distance, n.distance + n.left.weight)
+	n.left.color = black
+	n = next-Node
+	else if n.up != null then
+	//Go up. The distance has already been assigned
+	next-Node = n.up.node
+	next-Node.distance = min(next-Node.distance, n.distance + n.up.weight)
+	n = next-Node
+	else
+	n = null
+	end
+	end
+	end
+\end{pseudo}
 \end{document}
